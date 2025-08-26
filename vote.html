@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vote for Student President</title>
+    <script src="script.js" defer></script>
+    <style>
+        /* Reset default styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Custom cursor */
+        body {
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="white" d="M3 21l7-7 4 4 7-7-3-3-4 4-4-4-7 7z"/></svg>') 16 16, auto;
+            font-family: 'Arial', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            background-image: url('https://images.unsplash.com/photo-1577896812796-7fa1799666d9?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #fff;
+        }
+
+        /* Dark overlay for readability */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: -1;
+        }
+
+        /* Container with animation */
+        .container {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+            max-width: 900px;
+            width: 90%;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        /* Fade-in animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Heading styles */
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+            text-align: center;
+        }
+
+        /* Candidate grid */
+        .candidate-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .candidate {
+            text-align: center;
+        }
+
+        .candidate img {
+            width: 100%;
+            max-width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 3px solid transparent;
+            transition: border-color 0.3s ease;
+        }
+
+        .candidate input:checked + img {
+            border-color: #1e90ff;
+        }
+
+        .candidate label {
+            display: block;
+            font-size: 1.1rem;
+            margin-top: 10px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Submit button styling */
+        .submit-btn {
+            display: block;
+            width: 150px;
+            margin: 20px auto;
+            padding: 12px;
+            background: #2a5298;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            cursor: not-allowed;
+            opacity: 0.6;
+            transition: all 0.3s ease;
+            animation: moveButton 2s infinite alternate;
+        }
+
+        /* Button movement animation when disabled */
+        @keyframes moveButton {
+            from { transform: translateX(-10px); }
+            to { transform: translateX(10px); }
+        }
+
+        /* Enabled button state */
+        .submit-btn.enabled {
+            cursor: pointer;
+            opacity: 1;
+            background: #1e90ff;
+            animation: none;
+        }
+
+        .submit-btn.enabled:hover {
+            background: #1565c0;
+            transform: scale(1.05);
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            .container {
+                padding: 20px;
+            }
+            .candidate-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .candidate-grid {
+                grid-template-columns: 1fr;
+            }
+            .candidate img {
+                max-width: 120px;
+                height: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Vote for Student President</h1>
+        <form id="voteForm">
+            <div class="candidate-grid">
+                <div class="candidate">
+                    <input type="radio" name="candidate" id="candidate1" value="candidate1" required>
+                    <img src="cand1.jpg" alt="Candidate 1">
+                    <label for="candidate1">Candidate 1</label>
+                </div>
+                <div class="candidate">
+                    <input type="radio" name="candidate" id="candidate2" value="candidate2" required>
+                    <img src="cand2.jpg" alt="Candidate 2">
+                    <label for="candidate2">Candidate 2</label>
+                </div>
+                <div class="candidate">
+                    <input type="radio" name="candidate" id="candidate3" value="candidate3" required>
+                    <img src="cand3.jpg" alt="Candidate 3">
+                    <label for="candidate3">Candidate 3</label>
+                </div>
+                <div class="candidate">
+                    <input type="radio" name="candidate" id="candidate4" value="candidate4" required>
+                    <img src="cand4.jpg" alt="Candidate 4">
+                    <label for="candidate4">Candidate 4</label>
+                </div>
+            </div>
+            < type="submit" class="submit-btn" id="submitBtn" disabled>Submit Vote</button>
+        </form>
+    </div>
+    <script>
+        // Enable/disable submit button based on selection
+        const form = document.getElementById('voteForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const radioButtons = document.getElementsByName('candidate');
+
+        function checkSelection() {
+            const isSelected = Array.from(radioButtons).some(radio => radio.checked);
+            if (isSelected) {
+                submitBtn.classList.add('enabled');
+                submitBtn.disabled = false;
+            } else {
+                submitBtn.classList.remove('enabled');
+                submitBtn.disabled = true;
+            }
+        }
+
+        radioButtons.forEach(radio => radio.addEventListener('change', checkSelection));
+
+        // Handle vote submission
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (submitBtn.classList.contains('enabled')) {
+                alert('Vote submitted successfully!');
+                // Add further logic for vote submission
+
+            }
+        });
+    </script>
+</body>
+</html>

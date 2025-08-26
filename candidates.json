@@ -1,0 +1,22 @@
+[
+    {
+        "name": "VINOD",
+        "image": "images/cand1.jpg",
+        "votes": 0
+    },
+    {
+        "name": "MANOJ",
+        "image": "images/cand2.jpg",
+        "votes": 0
+    },
+    {
+        "name": "BHARGAV",
+        "image": "images/cand3.jpg",
+        "votes": 0
+    },
+    {
+        "name": "PARTHA",
+        "image": "images/cand4.jpg",
+        "votes": 0
+    }
+]

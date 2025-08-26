@@ -1,0 +1,215 @@
+body {
+    font-family: 'Times New Roman', Times, serif; /* Classic font */
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #d9e0e6; /* Soft gray fallback */
+    overflow: hidden;
+}
+
+/* Welcome Page Styling */
+.welcome-bg {
+    background: url('images/college.jpg') no-repeat center center/cover;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: fadeInBg 3s ease-in-out; /* Smooth background fade */
+    position: relative;
+}
+
+.welcome-bg::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5); /* Dark overlay for contrast */
+    z-index: 1;
+}
+
+.welcome-container {
+    position: relative;
+    z-index: 2;
+    background: rgba(255, 255, 255, 0.9); /* Semi-transparent white */
+    padding: 60px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+    text-align: center;
+    animation: slideInContainer 1.8s ease-out; /* Elegant slide-in */
+}
+
+.welcome-title {
+    font-size: 4em; /* Big, bold text */
+    font-weight: bold;
+    color: #ffffff;
+    text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.6);
+    margin-bottom: 40px;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    animation: shineText 6s infinite ease-in-out; /* Classy shine effect */
+}
+
+.enter-button {
+    padding: 18px 50px;
+    background: linear-gradient(45deg, #003087, #005f99); /* Navy to blue */
+    color: #ffd700; /* Gold text */
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 1.8em;
+    font-family: 'Times New Roman', Times, serif;
+    transition: all 0.4s ease;
+    animation: pulseButton 3s infinite ease-in-out; /* Subtle pulse */
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+}
+
+.enter-button:hover {
+    background: linear-gradient(45deg, #005f99, #0077cc); /* Brighter on hover */
+    transform: translateY(-4px); /* Lift effect */
+    color: #ffffff; /* White text on hover */
+    box-shadow: 0 8px 25px rgba(0, 95, 153, 0.5);
+}
+
+/* General Styling for Other Pages */
+.container {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    font-family: Arial, sans-serif; /* Simpler font for other pages */
+}
+
+h1, h2 {
+    margin-bottom: 20px;
+    color: #003087; /* Navy blue */
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+input {
+    margin: 10px 0;
+    padding: 10px;
+    border: 2px solid #003087;
+    border-radius: 5px;
+    transition: border-color 0.3s ease;
+}
+
+input:focus {
+    border-color: #005f99;
+    outline: none;
+}
+
+button {
+    padding: 10px;
+    background: #003087;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+button:hover {
+    background: #005f99;
+}
+
+button:disabled {
+    background: #666;
+}
+
+#message, #voteMessage, #adminMessage {
+    color: #d32f2f; /* Red for errors */
+    margin-top: 10px;
+}
+
+.candidate {
+    display: inline-block;
+    margin: 15px;
+    text-align: center;
+    background: #f9f9f9; /* Light background for candidates */
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease; /* Smooth hover effect */
+}
+
+.candidate:hover {
+    transform: translateY(-5px); /* Lift on hover */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.candidate img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    margin-bottom: 10px;
+    object-fit: cover; /* Ensure images fit nicely */
+}
+
+.result-item {
+    display: flex;
+    align-items: center;
+    margin: 10px 0;
+}
+
+.result-item img {
+    width: 40px;
+    height: 40px;
+    margin-right: 10px;
+    border-radius: 50%;
+}
+
+a {
+    color: #003087;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: #005f99;
+}
+
+/* Keyframe Animations for index.html */
+@keyframes fadeInBg {
+    from {
+        opacity: 0;
+        transform: scale(1.05); /* Slight zoom */
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes slideInContainer {
+    from {
+        transform: translateY(80px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes shineText {
+    0% { color: #ffffff; text-shadow: 0 0 12px #ffffff; }
+    50% { color: #ffd700; text-shadow: 0 0 20px #ffd700; } /* Gold */
+    100% { color: #ffffff; text-shadow: 0 0 12px #ffffff; }
+}
+
+@keyframes pulseButton {
+    0% { transform: scale(1); box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4); }
+    50% { transform: scale(1.06); box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5); }
+    100% { transform: scale(1); box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4); }
+}
